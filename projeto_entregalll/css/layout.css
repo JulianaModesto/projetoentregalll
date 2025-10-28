@@ -1,0 +1,114 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--color-white);
+  color: var(--color-dark);
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+section {
+  grid-column: span 12;
+}
+
+@media (min-width: 768px) {
+  section {
+    grid-column: span 6;
+  }
+}
+
+.header,
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-radius: 0 0 8px 8px;
+  position: relative;
+}
+
+.footer {
+  justify-content: center;
+}
+
+main {
+  margin-bottom: var(--space-5);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* MENU HAMBÚRGUER */
+.hamburger {
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.main-nav {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-2);
+  background-color: var(--color-primary);
+  position: absolute;
+  top: 60px;
+  right: 0;
+  width: 200px;
+  padding: var(--space-2);
+  border-radius: 0 0 8px 8px;
+}
+
+.main-nav.open {
+  display: flex;
+}
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav li {
+  margin: 0;
+}
+
+.main-nav a {
+  color: var(--color-white);
+  text-decoration: none;
+  padding: var(--space-1) 0;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .hamburger {
+    display: none;
+  }
+
+  .main-nav {
+    display: flex !important;
+    position: static;
+    flex-direction: row;
+    gap: var(--space-3);
+    width: auto;
+    background: none;
+    padding: 0;
+  }
+}
